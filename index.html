@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مؤسسة الجمزاوي للديكورات الخرسانية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#a67c00', // Gold/Bronze color matching the logo
+                        secondary: '#2d3748', // Dark gray
+                        accent: '#e2e8f0', // Light gray
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .hero-pattern {
+            background-color: #f7fafc;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23a67c00' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+        .gallery-img {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .gallery-img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            z-index: 10;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a67c00;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8c6800;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased selection:bg-primary selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="glass-card w-full shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <!-- Logo -->
+                    <div class="flex-shrink-0 flex items-center gap-3">
+                        <img class="h-16 w-auto rounded-full object-cover shadow-sm border border-gray-100 p-1 bg-white" src="logo.jpg" alt="شعار مؤسسة الجمزاوي">
+                        <span class="font-bold text-xl md:text-2xl text-secondary hidden sm:block">الجمزاوي للديكورات</span>
+                    </div>
+
+                    <!-- Desktop Menu -->
+                    <div class="hidden md:flex items-center space-x-8 space-x-reverse">
+                        <a href="#home" class="text-gray-700 hover:text-primary font-semibold transition">الرئيسية</a>
+                        <a href="#services" class="text-gray-700 hover:text-primary font-semibold transition">خدماتنا</a>
+                        <a href="#gallery" class="text-gray-700 hover:text-primary font-semibold transition">معرض الأعمال</a>
+                        <a href="#contact" class="bg-primary text-white px-6 py-2 rounded-full font-bold shadow-md hover:bg-yellow-600 transition hover:-translate-y-0.5">اتصل بنا</a>
+                    </div>
+
+                    <!-- Mobile Menu Button -->
+                    <div class="md:hidden flex items-center">
+                        <button id="mobile-menu-btn" class="text-gray-700 hover:text-primary focus:outline-none">
+                            <i class="fas fa-bars text-2xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-lg absolute w-full">
+                <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                    <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50">الرئيسية</a>
+                    <a href="#services" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50">خدماتنا</a>
+                    <a href="#gallery" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50">معرض الأعمال</a>
+                    <a href="#contact" class="block px-3 py-2 rounded-md text-base font-bold text-primary hover:bg-gray-50">اتصل بنا</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden hero-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <span class="inline-block py-1 px-3 rounded-full bg-yellow-100 text-primary text-sm font-semibold mb-4 border border-yellow-200">خبرة منذ 2010</span>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-secondary leading-tight mb-6">
+                    أفخم التصميمات لتنفيذ <br/>
+                    <span class="text-primary relative inline-block">
+                        مساحاتكم الخارجية
+                        <svg class="absolute w-full h-3 -bottom-1 left-0 text-yellow-300 opacity-50 z-[-1]" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 5 Q 50 10 100 5" stroke="currentColor" stroke-width="8" fill="transparent"/></svg>
+                    </span>
+                </h1>
+                <p class="mt-4 text-xl text-gray-600 mb-10 leading-relaxed">
+                    مؤسسة الجمزاوي للديكورات والمقاولات الخرسانية تقدم لكم أرقى وأحدث الديكورات الخرسانية المطبوعة والمكشوفة بدقة عالية واحترافية لا مثيل لها.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#contact" class="bg-primary text-white px-8 py-4 rounded-lg font-bold text-lg shadow-lg hover:bg-yellow-600 transition flex items-center justify-center gap-2">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                        تواصل معنا الآن
+                    </a>
+                    <a href="#gallery" class="bg-white text-secondary border-2 border-gray-200 px-8 py-4 rounded-lg font-bold text-lg hover:border-primary hover:text-primary transition flex items-center justify-center gap-2">
+                        <i class="far fa-images"></i>
+                        شاهد أعمالنا
+                    </a>
+                </div>
+                
+                <!-- Quick Contact Info -->
+                <div class="mt-12 flex flex-wrap justify-center gap-6 text-sm text-gray-500 font-medium">
+                    <div class="flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm border border-gray-100">
+                        <i class="fas fa-phone-alt text-primary"></i>
+                        <span dir="ltr">0792931060</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm border border-gray-100">
+                        <i class="fas fa-user-tie text-primary"></i>
+                        <span>م. جمال الجمزاوي</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Decorative elements -->
+        <div class="absolute top-1/4 -right-20 w-64 h-64 bg-yellow-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+        <div class="absolute top-1/3 -left-20 w-72 h-72 bg-gray-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-secondary mb-4">خدماتنا المتميزة</h2>
+                <div class="w-24 h-1 bg-primary mx-auto rounded-full mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">ننفذ كافة أنواع ديكورات الخرسانة بأعلى معايير الجودة لضمان متانة وأناقة تدوم طويلاً.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 hover:shadow-xl transition-all duration-300 group hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-xl flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i class="fas fa-stamp text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-secondary mb-3">الخرسانة المطبوعة <br><span class="text-sm font-normal text-gray-500">Stamped Concrete</span></h3>
+                    <p class="text-gray-600 leading-relaxed">تطبيع الباطون بأشكال وتصاميم متنوعة تحاكي الأحجار الطبيعية، الطوب، والأخشاب، مثالية للمرات والساحات.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 hover:shadow-xl transition-all duration-300 group hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-xl flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i class="fas fa-gem text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-secondary mb-3">أرضيات التيرازو <br><span class="text-sm font-normal text-gray-500">Terrazzo Flooring</span></h3>
+                    <p class="text-gray-600 leading-relaxed">أرضيات خرسانية ممزوجة بكسر الرخام أو الزجاج الملون، توفر مظهراً فاخراً لامعاً وقوة تحمل استثنائية.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 hover:shadow-xl transition-all duration-300 group hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-xl flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i class="fas fa-layer-group text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-secondary mb-3">الخرسانة المكشوفة <br><span class="text-sm font-normal text-gray-500">Exposed Aggregate</span></h3>
+                    <p class="text-gray-600 leading-relaxed">إظهار الحصى والركام الطبيعي على سطح الخرسانة، مما يعطي شكلاً معمارياً جميلاً ومقاوماً للانزلاق.</p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 hover:shadow-xl transition-all duration-300 group hover:-translate-y-2 lg:col-start-2">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-xl flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i class="fas fa-broom text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-secondary mb-3">الخرسانة الممشطة <br><span class="text-sm font-normal text-gray-500">Broom Finish</span></h3>
+                    <p class="text-gray-600 leading-relaxed">إضافة خطوط دقيقة على سطح الخرسانة باستخدام أدوات خاصة لتوفير سطح آمن ومقاوم للانزلاق، مثالي للمنحدرات.</p>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 hover:shadow-xl transition-all duration-300 group hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-xl flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i class="fas fa-water text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-secondary mb-3">الخرسانة الملساء <br><span class="text-sm font-normal text-gray-500">Smooth Concrete</span></h3>
+                    <p class="text-gray-600 leading-relaxed">تشطيب ناعم ومستوٍ تماماً للخرسانة، يعطي مظهراً عصرياً ونظيفاً، يستخدم غالباً في المساحات الداخلية أو المستودعات.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-secondary mb-4">معرض أعمالنا</h2>
+                <div class="w-24 h-1 bg-primary mx-auto rounded-full mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">تصفح مجموعة من أحدث مشاريعنا التي تعكس دقة التنفيذ وجمال التصميم.</p>
+            </div>
+
+            <!-- Masonry-style Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-[250px]">
+                
+                <!-- Image 1 -->
+                <div class="relative rounded-2xl overflow-hidden group gallery-img shadow-md cursor-pointer row-span-2" onclick="openModal('img1.jpeg')">
+                    <img src="img1.jpeg" alt="أرضية تيرازو خضراء مع تصميم كلاسيكي" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                        <div class="p-6">
+                            <span class="text-white font-bold text-lg block">أرضية تيرازو مزخرفة</span>
+                            <span class="text-gray-300 text-sm">تصميم كلاسيكي أنيق</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image 2 -->
+                <div class="relative rounded-2xl overflow-hidden group gallery-img shadow-md cursor-pointer" onclick="openModal('img2.jpeg')">
+                    <img src="img2.jpeg" alt="تفاصيل أرضية تيرازو مع زجاج ملون" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                        <div class="p-4">
+                            <span class="text-white font-bold block">تيرازو بالزجاج الملون</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image 3 -->
+                <div class="relative rounded-2xl overflow-hidden group gallery-img shadow-md cursor-pointer row-span-2" onclick="openModal('img3.jpeg')">
+                    <img src="img3.jpeg" alt="جدران وأرضيات خرسانية للحمامات" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                        <div class="p-6">
+                            <span class="text-white font-bold text-lg block">إكساء كامل للأسطح</span>
+                            <span class="text-gray-300 text-sm">تصميم عصري للحمامات</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image 4 -->
+                <div class="relative rounded-2xl overflow-hidden group gallery-img shadow-md cursor-pointer" onclick="openModal('img4.jpeg')">
+                    <img src="img4.jpeg" alt="سطح طاولة من التيرازو" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                        <div class="p-4">
+                            <span class="text-white font-bold block">أسطح عمل تيرازو</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image 5 -->
+                <div class="relative rounded-2xl overflow-hidden group gallery-img shadow-md cursor-pointer" onclick="openModal('img5.jpg')">
+                    <img src="img5.jpg" alt="تيرازو باللون الأزرق" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                        <div class="p-4">
+                            <span class="text-white font-bold block">تيرازو أزرق حصري</span>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Image 6 -->
+                 <div class="relative rounded-2xl overflow-hidden group gallery-img shadow-md cursor-pointer" onclick="openModal('img6.jpeg')">
+                    <img src="img6.jpeg" alt="أرضية تيرازو ناعمة" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                        <div class="p-4">
+                            <span class="text-white font-bold block">أرضيات ناعمة للمنازل</span>
+                        </div>
+                    </div>
+                </div>
+                 
+                 <!-- Image 7 -->
+                 <div class="relative rounded-2xl overflow-hidden group gallery-img shadow-md cursor-pointer row-span-2" onclick="openModal('img7.jpeg')">
+                    <img src="img7.jpeg" alt="غرفة مع أرضية تيرازو خضراء" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                        <div class="p-4">
+                            <span class="text-white font-bold block">تصميم داخلي متكامل</span>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Image 8 -->
+                 <div class="relative rounded-2xl overflow-hidden group gallery-img shadow-md cursor-pointer" onclick="openModal('img8.jpeg')">
+                    <img src="img8.jpeg" alt="تفاصيل الزوايا في الأرضيات" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                        <div class="p-4">
+                            <span class="text-white font-bold block">دقة في التفاصيل</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image 9 -->
+                <div class="relative rounded-2xl overflow-hidden group gallery-img shadow-md cursor-pointer" onclick="openModal('img9.jpeg')">
+                    <img src="img9.jpeg" alt="تفاصيل الأرضية" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                        <div class="p-4">
+                            <span class="text-white font-bold block">تشطيبات عالية الجودة</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Modal (Hidden by default) -->
+    <div id="imageModal" class="fixed inset-0 z-[100] hidden bg-black/90 backdrop-blur-sm flex items-center justify-center opacity-0 transition-opacity duration-300">
+        <button onclick="closeModal()" class="absolute top-6 right-6 text-white hover:text-primary focus:outline-none transition-colors">
+            <i class="fas fa-times text-4xl"></i>
+        </button>
+        <img id="modalImage" src="" alt="صورة مكبرة" class="max-w-[90%] max-h-[90vh] object-contain rounded-lg shadow-2xl scale-95 transition-transform duration-300">
+    </div>
+
+    <!-- Contact & Footer Section -->
+    <section id="contact" class="relative bg-secondary text-white pt-20 pb-10">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-5" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16 border-b border-gray-700 pb-16">
+                
+                <!-- Contact Info -->
+                <div>
+                    <h2 class="text-3xl font-bold mb-6 text-white">تواصل معنا</h2>
+                    <p class="text-gray-400 mb-8 leading-relaxed">تعرف على تكلفة المشروع الخاص بك بدقة عالية، وتعرف على أدق التفاصيل لضمان حصولك على النتيجة المثالية التي تطمح إليها. فريقنا جاهز للرد على استفساراتكم.</p>
+                    
+                    <div class="space-y-6">
+                        <!-- Phone -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center text-primary shrink-0">
+                                <i class="fas fa-phone-alt text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">اتصل بنا (م. جمال الجمزاوي)</h4>
+                                <a href="tel:0792931060" class="text-gray-300 hover:text-primary transition font-mono text-lg block" dir="ltr">0792931060</a>
+                            </div>
+                        </div>
+
+                        <!-- WhatsApp -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center text-[#25D366] shrink-0">
+                                <i class="fab fa-whatsapp text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">واتساب</h4>
+                                <a href="https://wa.me/962792931060" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-[#25D366] transition block">راسلنا على الواتساب للرد السريع</a>
+                            </div>
+                        </div>
+
+                        <!-- Facebook -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center text-[#1877F2] shrink-0">
+                                <i class="fab fa-facebook-f text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">صفحتنا على فيسبوك</h4>
+                                <a href="https://web.facebook.com/aljemzawistampconcrete" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-[#1877F2] transition block break-all">الجمزاوي للديكورات والمقاولات الخرسانية</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form / CTA Card -->
+                <div class="bg-gray-800 p-8 rounded-2xl shadow-xl border border-gray-700">
+                    <div class="text-center mb-8">
+                        <img src="logo.jpg" alt="Logo" class="w-24 h-24 rounded-full mx-auto mb-4 border-2 border-primary object-cover">
+                        <h3 class="text-2xl font-bold text-white mb-2">هل لديك مشروع قادم؟</h3>
+                        <p class="text-gray-400">نحن هنا لتحويل أفكارك إلى واقع ملموس.</p>
+                    </div>
+
+                    <a href="https://wa.me/962792931060" target="_blank" rel="noopener noreferrer" class="w-full block text-center bg-[#25D366] text-white py-4 rounded-xl font-bold text-lg hover:bg-green-600 transition-colors shadow-lg shadow-green-900/50 flex items-center justify-center gap-3">
+                        <i class="fab fa-whatsapp text-2xl"></i>
+                        ابدأ محادثة عبر واتساب
+                    </a>
+                    
+                    <div class="mt-6 text-center">
+                        <span class="text-gray-500 text-sm">رد سريع خلال أوقات العمل الرسمية</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+                <p>&copy; <span id="year"></span> مؤسسة الجمزاوي للديكورات الخرسانية. جميع الحقوق محفوظة.</p>
+                <div class="mt-4 md:mt-0 flex gap-4">
+                    <a href="https://web.facebook.com/aljemzawistampconcrete" target="_blank" class="hover:text-primary transition"><i class="fab fa-facebook text-xl"></i></a>
+                    <a href="#" class="hover:text-primary transition"><i class="fab fa-instagram text-xl"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.remove('py-2'); // Adjust padding on scroll if needed
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Modal Logic
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+
+        function openModal(imageSrc) {
+            modalImg.src = imageSrc;
+            modal.classList.remove('hidden');
+            // Small delay to allow display:block to apply before changing opacity for transition
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalImg.classList.remove('scale-95');
+                modalImg.classList.add('scale-100');
+            }, 10);
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modalImg.classList.remove('scale-100');
+            modalImg.classList.add('scale-95');
+            
+            // Wait for transition to finish before hiding completely
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modalImg.src = '';
+                document.body.style.overflow = 'auto'; // Restore scrolling
+            }, 300);
+        }
+
+        // Close modal on background click
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
